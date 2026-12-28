@@ -1,7 +1,7 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 
 const LOOK = {
-  primary: 'bg-accent text-white hover:bg-accent-strong disabled:bg-line disabled:text-ink-soft',
+  primary: 'bg-accent text-on-accent hover:bg-accent-strong disabled:bg-line disabled:text-ink-soft',
   secondary: 'border border-line-strong bg-surface text-ink hover:border-accent hover:bg-accent-wash disabled:border-line disabled:bg-surface disabled:text-ink-soft',
   quiet: 'text-accent hover:bg-accent-wash disabled:bg-transparent disabled:text-ink-soft',
   danger: 'text-bad hover:bg-bad-wash disabled:text-ink-soft',

@@ -21,7 +21,7 @@ export function Figure({ value, format = (n) => String(Math.round(n)) }: { value
     });
     return () => cancelAnimationFrame(frame);
   }, [value]);
-  return <span className="figures">{format(shown)}</span>;
+  return <span className="whitespace-nowrap">{format(shown)}</span>;
 }
 
 /** Progress as a ring, with its figure inside. On `deep` it takes the bright color. */
@@ -40,14 +40,15 @@ export function Ring({ value, total, label, size = 72, on = 'surface', children 
   );
 }
 
-/** Progress against a limit. What goes over is drawn in red, after the tick of the limit. */
-export function Meter({ value, limit, label, className = '' }: { value: number; limit: number; label: string; className?: string }) {
+/** A value against its limit, or against the goal it has to reach. The tick is the limit. Red is what went over, or a goal that wasn't reached. */
+export function Meter({ value, limit, label, better = 'down', className = '' }: { value: number; limit: number; label: string; better?: 'up' | 'down'; className?: string }) {
   const scale = Math.max(value, limit) * 1.08 || 1;
-  const width = (n: number) => `${(n / scale) * 100}%`;
+  const width = (n: number) => `${(Math.max(0, n) / scale) * 100}%`;
+  const over = better === 'down' && value > limit;
   return (
     <div role="img" aria-label={label} className={`relative h-2 rounded-full bg-line ${className}`}>
-      <span className="absolute inset-y-0 left-0 rounded-l-full bg-accent" style={{ width: width(Math.min(value, limit)) }} />
-      {value > limit && <span className="absolute inset-y-0 rounded-r-full bg-bad" style={{ left: width(limit), width: width(value - limit) }} />}
+      <span className={`absolute inset-y-0 left-0 rounded-l-full transition-[width] duration-500 ease-settle ${better === 'up' && value < limit ? 'bg-bad' : 'bg-accent'} ${over ? '' : 'rounded-r-full'}`} style={{ width: width(over ? limit : value) }} />
+      {over && <span className="absolute inset-y-0 rounded-r-full bg-bad" style={{ left: width(limit), width: width(value - limit) }} />}
       <span className="absolute -inset-y-1 w-0.5 bg-ink" style={{ left: width(limit) }} />
     </div>
   );
@@ -124,7 +125,7 @@ const STAMP = { good: 'border-good text-good', bad: 'border-bad text-bad' } as c
 /** The end of a process. One per screen. */
 export function Stamp({ tone = 'good', note, children, className = '' }: { tone?: keyof typeof STAMP; note?: string; children: ReactNode; className?: string }) {
   return (
-    <span className={`stamped inline-flex -rotate-6 flex-col items-center rounded-control border-[3px] px-4 py-2 leading-tight mix-blend-multiply ${STAMP[tone]} ${className}`}>
+    <span className={`stamped inline-flex -rotate-6 flex-col items-center rounded-control border-[3px] px-4 py-2 leading-tight ${STAMP[tone]} ${className}`}>
       <span className="wide text-xl">{children}</span>
       {note && <span className="font-mono text-xs">{note}</span>}
     </span>

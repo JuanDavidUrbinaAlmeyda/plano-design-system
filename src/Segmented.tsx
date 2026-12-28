@@ -8,7 +8,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
           type="button"
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
-          className={`flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${o.value === value ? 'bg-accent text-white' : 'text-ink-soft hover:bg-accent-wash hover:text-ink'}`}
+          className={`flex min-h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${o.value === value ? 'bg-accent text-on-accent' : 'text-ink-soft hover:bg-accent-wash hover:text-ink'}`}
         >
           {o.label}
           {o.count !== undefined && <span className="figures">{o.count}</span>}

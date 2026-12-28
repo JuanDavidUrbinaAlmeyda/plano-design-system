@@ -35,15 +35,27 @@
   --color-on-deep: #ffffff;
   --color-on-deep-soft: #c5cdd2;
 
+  /* Text on a filled color. `spark` and `mark` stay bright in both modes, so theirs is always dark. */
+  --color-on-accent: #ffffff;
+  --color-on-bad: #ffffff;
+  --color-on-spark: #15191d;
+  --color-on-mark: #15191d;
+
   --radius-mark: 4px;
   --radius-control: 8px;
   --radius-panel: 16px;
 
-  --shadow-lifted: 0 1px 2px rgb(21 25 29 / 0.08), 0 12px 32px -12px rgb(21 25 29 / 0.28);
+  --shadow-lifted: 0 0 0 1px var(--shade-edge), 0 1px 2px var(--shade-near), 0 12px 32px -12px var(--shade-far);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --shade-edge: transparent;
+    --shade-near: rgb(21 25 29 / 0.08);
+    --shade-far: rgb(21 25 29 / 0.28);
+  }
   html {
     background: var(--color-canvas);
     color: var(--color-ink);
@@ -55,7 +67,7 @@
   }
   ::selection {
     background: var(--color-mark);
-    color: var(--color-ink);
+    color: var(--color-on-mark);
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -139,7 +151,9 @@
   *::after {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
-    transition-duration: 1ms !important;
+    /* Zero, not 1ms: any other value turns every change into a transition, even the paths of a chart. */
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -183,4 +197,58 @@
   --color-accent-wash: #e6eaed;
   --color-spark: #8fd3f2;
   --color-on-deep-soft: #c5cdd2;
+}
+
+/*
+ * Dark mode. The grays are chosen again instead of flipped, and each accent is a lighter step of its own color, so it works as
+ * text on the dark surface. That is why filled buttons change to dark text.
+ */
+[data-mode='dark'] {
+  color-scheme: dark;
+  --color-ink: #edf0f2;
+  --color-ink-soft: #a9b3bb;
+  --color-canvas: #101316;
+  --color-surface: #1a1f23;
+  --color-line: #333b42;
+  --color-line-strong: #7d8892;
+  --color-good: #74d3a0;
+  --color-good-wash: #17352a;
+  --color-bad: #ff9d92;
+  --color-bad-wash: #45211e;
+  --color-mark-wash: #3b3512;
+  --color-on-accent: #101316;
+  --color-on-bad: #101316;
+  --shade-edge: rgb(255 255 255 / 0.07);
+  --shade-near: rgb(0 0 0 / 0.4);
+  --shade-far: rgb(0 0 0 / 0.7);
+}
+[data-theme='expenses'][data-mode='dark'] {
+  --color-deep: #0d332a;
+  --color-accent: #63cba7;
+  --color-accent-strong: #8de0c5;
+  --color-accent-wash: #17362d;
+}
+[data-theme='indicators'][data-mode='dark'] {
+  --color-deep: #13264a;
+  --color-accent: #8fb1ff;
+  --color-accent-strong: #b6ccff;
+  --color-accent-wash: #1d2c4e;
+}
+[data-theme='timesheets'][data-mode='dark'] {
+  --color-deep: #46210f;
+  --color-accent: #f3a677;
+  --color-accent-strong: #f9c4a3;
+  --color-accent-wash: #3e2517;
+}
+[data-theme='assistant'][data-mode='dark'] {
+  --color-deep: #431223;
+  --color-accent: #f795af;
+  --color-accent-strong: #fbb9ca;
+  --color-accent-wash: #43202d;
+}
+[data-theme='portfolio'][data-mode='dark'] {
+  --color-deep: #171c21;
+  --color-accent: #b4c5d3;
+  --color-accent-strong: #d5e0e9;
+  --color-accent-wash: #28313a;
 }

@@ -5,7 +5,7 @@ const TONE = {
   accent: 'bg-accent-wash text-accent-strong',
   good: 'bg-good-wash text-good',
   bad: 'bg-bad-wash text-bad',
-  mark: 'bg-mark text-ink',
+  mark: 'bg-mark text-on-mark',
 } as const;
 
 export type Tone = keyof typeof TONE;

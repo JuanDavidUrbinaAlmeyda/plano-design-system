@@ -2,8 +2,8 @@ import { ArrowRight, LayoutGrid, Plus, Ruler, SwatchBook, TriangleAlert } from '
 import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  AppShell, Avatar, Button, Dialog, Facts, Figure, Meter, Notice, PageBand, PageBody, Panel, Ring, Segmented, SelectField, ShareBar, SHEETS, StageTrack, Stamp, Tag, TextField, THEMES,
-  type Theme,
+  AppShell, Avatar, Button, DataTable, Dialog, Facts, Figure, Meter, Notice, PageBand, PageBody, Panel, PrefsProvider, RankBars, Ring, Segmented, SelectField, ShareBar, Sparkline, StageTrack, Stamp, Tag, TextField, THEMES,
+  usePrefs, type Theme,
 } from '../src/index.ts';
 import './gallery.css';
 
@@ -22,6 +22,8 @@ function Gallery() {
   const [theme, setTheme] = useState<Theme>('expenses');
   const [tab, setTab] = useState('week');
   const [done, setDone] = useState(34);
+  const [picked, setPicked] = useState<string>();
+  const { words } = usePrefs();
   const [open, setOpen] = useState<'center' | 'right' | null>(null);
   useEffect(() => void (document.documentElement.dataset.theme = theme), [theme]);
   const go = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
@@ -49,7 +51,7 @@ function Gallery() {
         }
       />
       <PageBody className="space-y-6">
-        <Segmented label="Theme" value={theme} onChange={setTheme} options={THEMES.map((t) => ({ value: t, label: SHEETS[t].name }))} />
+        <Segmented label="Theme" value={theme} onChange={setTheme} options={THEMES.map((t) => ({ value: t, label: words.sheets[t] }))} />
 
         <div id="foundations" className="grid scroll-mt-6 gap-6 lg:grid-cols-[3fr_2fr]">
           <Block title="Color">
@@ -147,6 +149,23 @@ function Gallery() {
               </div>
             </div>
           </Block>
+          <Block title="Ranked, and a filter" className="lg:col-span-3">
+            <RankBars
+              label="Hours by site"
+              picked={picked}
+              onPick={(id) => setPicked(id === picked ? undefined : id)}
+              items={[{ id: 'a', label: 'Northgate', value: 412, shown: '412' }, { id: 'b', label: 'Harbor Yard', value: 305, shown: '305' }, { id: 'c', label: 'Easton', value: 118, shown: '118' }]}
+            />
+          </Block>
+          <Block title="A series and its table" className="lg:col-span-3">
+            <Sparkline values={[4, 6, 5, 8, 7, 11, 12]} target={9} className="mb-5 h-16" />
+            <DataTable
+              caption="Hours by week"
+              rowKey={(r) => r.week}
+              rows={[{ week: 'Week 8', hours: 11 }, { week: 'Week 9', hours: 12 }]}
+              columns={[{ id: 'week', label: 'Week', cell: (r) => r.week }, { id: 'hours', label: 'Hours', number: true, cell: (r) => r.hours }]}
+            />
+          </Block>
           <Block title="Facts and people" className="lg:col-span-4">
             <div className="mb-4 flex items-center gap-3">
               <Avatar name="Priya Nair" />
@@ -176,6 +195,8 @@ function Gallery() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Gallery />
+    <PrefsProvider>
+      <Gallery />
+    </PrefsProvider>
   </StrictMode>,
 );

@@ -1,16 +1,20 @@
 import { X } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { usePrefs } from './prefs.tsx';
 
 const SIDE = {
   center: 'open:arrive m-0 mt-auto max-h-[88dvh] w-full rounded-t-panel sm:m-auto sm:max-w-lg sm:rounded-panel',
   wide: 'open:arrive m-0 mt-auto max-h-[88dvh] w-full rounded-t-panel sm:m-auto sm:max-w-3xl sm:rounded-panel',
   /** A drawer: the page behind stays in sight. */
   right: 'open:slide-in m-0 ml-auto h-dvh max-h-none w-full sm:max-w-md sm:rounded-l-panel',
+  /** A drawer with room for a table. */
+  'right-wide': 'open:slide-in m-0 ml-auto h-dvh max-h-none w-full sm:max-w-2xl sm:rounded-l-panel',
 } as const;
 
 /** The browser's own dialog, so focus, Escape and the backdrop already work. */
 export function Dialog({ open, title, onClose, side = 'center', children }: { open: boolean; title: string; onClose: () => void; side?: keyof typeof SIDE; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const { words } = usePrefs();
   useEffect(() => {
     if (open && !ref.current?.open) ref.current?.showModal();
     if (!open && ref.current?.open) ref.current.close();
@@ -23,7 +27,7 @@ export function Dialog({ open, title, onClose, side = 'center', children }: { op
             <h2 id="dialog-title" className="wide text-xl">
               {title}
             </h2>
-            <button type="button" aria-label="Close" onClick={onClose} className="-m-2 grid size-11 shrink-0 place-items-center rounded-control hover:bg-canvas">
+            <button type="button" aria-label={words.close} onClick={onClose} className="-m-2 grid size-11 shrink-0 place-items-center rounded-control hover:bg-canvas">
               <X size={20} aria-hidden />
             </button>
           </div>

@@ -13,7 +13,7 @@ interface Shell {
 }
 
 const control = (marked = false, error?: string | null) =>
-  `w-full rounded-control border px-3 text-base font-medium transition-colors duration-150 placeholder:font-normal placeholder:text-ink-soft [&[readonly]]:border-line [&[readonly]]:bg-canvas disabled:border-line disabled:bg-canvas disabled:text-ink disabled:opacity-100 ${error ? 'border-bad' : 'border-line-strong enabled:hover:border-accent'} ${marked ? 'bg-mark' : 'bg-surface'}`;
+  `w-full rounded-control border px-3 text-base font-medium transition-colors duration-150 placeholder:font-normal placeholder:text-ink-soft [&[readonly]]:border-line [&[readonly]]:bg-canvas disabled:border-line disabled:bg-canvas disabled:text-ink disabled:opacity-100 ${error ? 'border-bad' : 'border-line-strong enabled:hover:border-accent'} ${marked ? 'bg-mark text-on-mark' : 'bg-surface'}`;
 
 function FieldShell({ id, label, hint, error, aside, children }: Shell & { children: ReactNode }) {
   return (
