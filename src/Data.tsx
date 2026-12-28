@@ -40,7 +40,7 @@ export function Ring({ value, total, label, size = 72, on = 'surface', children 
   );
 }
 
-/** Progress against a limit. What goes over is hatched in red, after the tick of the limit. */
+/** Progress against a limit. What goes over is drawn in red, after the tick of the limit. */
 export function Meter({ value, limit, label, className = '' }: { value: number; limit: number; label: string; className?: string }) {
   const scale = Math.max(value, limit) * 1.08 || 1;
   const width = (n: number) => `${(n / scale) * 100}%`;
@@ -94,8 +94,8 @@ export function StageTrack({ stages, label }: { stages: Stage[]; label: string }
     <ol aria-label={label} className="flex">
       {stages.map((s, i) => (
         <li key={s.label} aria-current={s.state === 'now' ? 'step' : undefined} className="relative flex-1 px-1 text-center">
-          {i > 0 && <span aria-hidden className={`absolute top-2 right-1/2 h-0.5 w-full -translate-y-1/2 ${s.state === 'next' ? 'bg-line' : 'bg-accent'}`} />}
-          <span aria-hidden className={`relative mx-auto block size-4 rounded-full border-[3px] ${DOT[s.state]}`} />
+          {i > 0 && <span aria-hidden className={`absolute top-2 right-1/2 h-0.5 w-full -translate-y-1/2 ${s.state === 'next' || stages[i - 1]!.state === 'next' ? 'bg-line' : 'bg-accent'}`} />}
+          <span aria-hidden className={`relative z-10 mx-auto block size-4 rounded-full border-[3px] ${DOT[s.state]}`} />
           <span className="wide figures mt-3 block text-xl leading-tight sm:text-2xl">{s.value}</span>
           <span className="mt-0.5 block text-sm text-ink-soft">{s.label}</span>
           {s.note && <span className="mt-1 block text-sm font-semibold">{s.note}</span>}

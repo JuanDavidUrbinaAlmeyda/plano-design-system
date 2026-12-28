@@ -84,7 +84,7 @@ export function AppShell({ theme, revision, nav, user, onNavigate, onSignOut, ex
         </div>
       </aside>
 
-      <main id="main" tabIndex={-1} className="min-w-0 pb-24 outline-none lg:pb-0">
+      <main id="main" tabIndex={-1} className="min-w-0 pb-16 outline-none lg:pb-0">
         {children}
       </main>
 
