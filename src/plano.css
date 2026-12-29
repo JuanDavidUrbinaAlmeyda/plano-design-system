@@ -176,11 +176,14 @@
 }
 [data-theme='timesheets'] {
   --color-deep: #4d2412;
-  --color-accent: #9c410f;
-  --color-accent-strong: #75300a;
-  --color-accent-wash: #fbeade;
+  --color-accent: #8f4a08;
+  --color-accent-strong: #6b3605;
+  --color-accent-wash: #fbecd9;
   --color-spark: #ffc163;
   --color-on-deep-soft: #e3c6b6;
+  /* Rust sits next to the shared red, so here the red leans to crimson. */
+  --color-bad: #b0123f;
+  --color-bad-wash: #fce6ec;
 }
 [data-theme='assistant'] {
   --color-deep: #4a1427;
@@ -236,9 +239,11 @@
 }
 [data-theme='timesheets'][data-mode='dark'] {
   --color-deep: #46210f;
-  --color-accent: #f3a677;
-  --color-accent-strong: #f9c4a3;
-  --color-accent-wash: #3e2517;
+  --color-accent: #f2b06c;
+  --color-accent-strong: #f8cd9f;
+  --color-accent-wash: #3d2914;
+  --color-bad: #ff8fa8;
+  --color-bad-wash: #471b28;
 }
 [data-theme='assistant'][data-mode='dark'] {
   --color-deep: #431223;

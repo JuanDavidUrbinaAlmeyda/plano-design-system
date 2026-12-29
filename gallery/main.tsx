@@ -2,7 +2,7 @@ import { ArrowRight, LayoutGrid, Plus, Ruler, SwatchBook, TriangleAlert } from '
 import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  AppShell, Avatar, Button, DataTable, Dialog, Facts, Figure, Meter, Notice, PageBand, PageBody, Panel, PrefsProvider, RankBars, Ring, Segmented, SelectField, ShareBar, Sparkline, StageTrack, Stamp, Tag, TextField, THEMES,
+  AppShell, Avatar, Button, DataTable, Dialog, Facts, Figure, Meter, Notice, PageBand, PageBody, Panel, PrefsProvider, RankBars, Ring, Segmented, SelectField, ShareBar, Sparkline, StageTrack, Stamp, Stepper, Switch, Tag, TextField, THEMES,
   usePrefs, type Theme,
 } from '../src/index.ts';
 import './gallery.css';
@@ -20,6 +20,8 @@ function Block({ title, children, className = '' }: { title: string; children: R
 
 function Gallery() {
   const [theme, setTheme] = useState<Theme>('expenses');
+  const [signal, setSignal] = useState(true);
+  const [minutes, setMinutes] = useState(300);
   const [tab, setTab] = useState('week');
   const [done, setDone] = useState(34);
   const [picked, setPicked] = useState<string>();
@@ -105,6 +107,12 @@ function Gallery() {
               <TextField id="g-name" label="Merchant" defaultValue="Harbor Lantern Grill" />
               <TextField id="g-total" label="Total" defaultValue="fifty" error="Enter an amount like 64.00." />
               <TextField id="g-number" label="Receipt number" defaultValue="F-220917" marked hint="The highlighter asks a person to look." />
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <Switch checked={signal} onChange={setSignal}>
+                  Signal
+                </Switch>
+                <Stepper label="Concrete" value={minutes} step={30} max={960} shown={`${minutes / 60} h`} less="Half an hour less of concrete" more="Half an hour more of concrete" onChange={setMinutes} />
+              </div>
               <SelectField id="g-cat" label="Category">
                 <option>Meal</option>
                 <option>Lodging</option>

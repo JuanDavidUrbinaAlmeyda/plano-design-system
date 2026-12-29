@@ -11,6 +11,8 @@ export * from './Rank.tsx';
 export * from './Segmented.tsx';
 export * from './sheets.ts';
 export * from './SignInLayout.tsx';
+export * from './Stepper.tsx';
+export * from './Switch.tsx';
 export * from './Table.tsx';
 export * from './Tag.tsx';
 export * from './TitleBlock.tsx';
