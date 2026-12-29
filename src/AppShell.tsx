@@ -25,7 +25,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** A sidebar on a desk, a top bar with bottom tabs on a phone. */
+/** A sidebar on a desk, a top bar with bottom tabs on a phone. An app with a bar above it sets its height in `--above`. */
 export function AppShell({ theme, revision, nav, user, onNavigate, onSignOut, extra, children }: Props) {
   const follow = (href: string) => (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -35,7 +35,7 @@ export function AppShell({ theme, revision, nav, user, onNavigate, onSignOut, ex
   const { words, available } = usePrefs();
   const name = words.sheets[theme];
   return (
-    <div className="lg:grid lg:min-h-dvh lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="lg:grid lg:min-h-[calc(100dvh-var(--above,0px))] lg:grid-cols-[256px_minmax(0,1fr)]">
       <a href="#main" className="sr-only z-50 rounded-control bg-surface px-4 py-3 font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         {words.skip}
       </a>
@@ -50,7 +50,7 @@ export function AppShell({ theme, revision, nav, user, onNavigate, onSignOut, ex
         </div>
       </header>
 
-      <aside className="on-deep sticky top-0 hidden h-dvh flex-col bg-deep p-4 text-on-deep lg:flex">
+      <aside className="on-deep sticky top-(--above,0px) hidden h-[calc(100dvh-var(--above,0px))] flex-col bg-deep p-4 text-on-deep lg:flex">
         <p className="wide px-3 pt-3 text-xl leading-tight">{name}</p>
         <nav aria-label={words.menu} className="mt-8">
           <ul className="space-y-1">
